@@ -1,0 +1,124 @@
+@font-face { font-family: "Libre Baskerville"; src: url("assets/fonts/libre-baskerville.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --page: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #f9e6d5; /* the building's peach clapboard */
+  --line: rgb(31 27 22 / 0.1);
+  --text: #1f1b16;
+  --text-2: #5e554a;
+  --accent: #1a4a92; /* the blue of the sign */
+  --accent-hover: #143a74;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/24px "Instrument Sans", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.12; letter-spacing: -0.02em; }
+h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; letter-spacing: -0.01em; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+.wrap { width: min(100% - 48px, 1280px); margin-inline: auto; }
+.section { padding-block: 112px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: 24px; top: -64px; z-index: 3; background: var(--text); color: var(--page); padding: 12px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+.link { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color 150ms var(--ease); }
+.link:hover { color: var(--accent-hover); }
+
+.button { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+.button:hover { background: var(--accent-hover); }
+.button:active { transform: scale(0.98); }
+.button-quiet { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.button-quiet:hover { background: var(--raised); }
+.button-small { height: 40px; padding: 0 16px; font-size: 15px; }
+
+.site-header { position: sticky; top: 0; z-index: 2; background: var(--page); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 32px; height: 80px; }
+.logo { margin-right: auto; }
+.logo img { height: 48px; width: auto; }
+nav { display: flex; gap: 32px; }
+nav a { text-decoration: none; color: var(--text-2); font-weight: 500; transition: color 150ms var(--ease); }
+nav a:hover { color: var(--text); }
+.menu-button { display: none; }
+
+/* Text keeps to the page column, the table of plates runs off the right edge */
+.hero { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 64px; align-items: center; padding-left: max(24px, (100vw - 1280px) / 2); }
+.lede { margin-top: 24px; max-width: 32rem; font-size: 20px; line-height: 30px; color: var(--text-2); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.today { margin-top: 24px; font-size: 15px; color: var(--text-2); }
+.hero-photo { width: 100%; height: clamp(520px, calc(100svh - 80px), 880px); object-fit: cover; }
+
+.section-head { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+.section-head p, .sub { color: var(--text-2); font-size: 18px; line-height: 28px; }
+/* The counter menu board, ruled like the letter board above a cafeteria line */
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
+.board h3 { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--accent); padding-bottom: 12px; border-bottom: 2px solid var(--accent); }
+.board li { font: 400 18px/28px "Libre Baskerville", Georgia, serif; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.board-foot { margin-top: 32px; }
+.plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+.plates img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+.plates figcaption { margin-top: 12px; font-size: 15px; color: var(--text-2); }
+
+.story { background: var(--raised); padding-block: 96px; }
+.story-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+.story img { width: 100%; border-radius: 16px; }
+.story p { margin-top: 24px; font-size: 18px; line-height: 28px; color: var(--text-2); }
+
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 96px; }
+.storefront { grid-column: 1 / -1; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; border-radius: 16px; }
+.sub { margin-top: 16px; }
+.hours { width: 100%; margin-top: 32px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.hours th { text-align: left; }
+.hours td { text-align: right; color: var(--text-2); }
+.hours .is-today th, .hours .is-today td { background: var(--accent); color: #fff; border-color: transparent; font-weight: 500; }
+.hours .is-today th { border-radius: 8px 0 0 8px; }
+.hours .is-today td { border-radius: 0 8px 8px 0; }
+.contact { scroll-margin-top: 96px; }
+.contact dl { margin-top: 32px; }
+.contact dl > div { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding-block: 20px; border-top: 1px solid var(--line); }
+.contact dt { color: var(--text-2); }
+
+footer { border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 32px; font-size: 14px; color: var(--text-2); }
+
+@media (max-width: 860px) {
+  .wrap { width: calc(100% - 40px); }
+  .section { padding-block: 72px; }
+  .bar { height: 64px; gap: 8px; }
+  .logo img { height: 36px; }
+  html { scroll-padding-top: 80px; }
+  .js .menu-button { display: inline-flex; align-items: center; order: 3; height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--raised); color: var(--text); font: 500 15px "Instrument Sans", system-ui, sans-serif; }
+  .js nav { display: none; position: absolute; inset: 64px 0 auto; flex-direction: column; gap: 0; padding: 8px 20px; background: var(--page); border-bottom: 1px solid var(--line); }
+  .js nav.is-open { display: flex; }
+  .js nav a { padding-block: 12px; }
+  nav { gap: 16px; }
+  .hero, .section-head, .board, .plates, .story-grid, .visit { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 40px; padding: 40px 0 0; }
+  .hero-text { padding-inline: 20px; }
+  .storefront { aspect-ratio: 4 / 3; }
+  .hero-photo { height: auto; aspect-ratio: 4 / 3; }
+  .section-head { gap: 16px; }
+  .board { gap: 40px; margin-top: 40px; }
+  .plates { margin-top: 48px; }
+  .story { padding-block: 72px; }
+  .story-grid { gap: 40px; }
+  .visit { gap: 56px; }
+  .contact dl > div { grid-template-columns: 96px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media (max-width: 380px) {
+  .logo img { height: 28px; }
+  .bar .button-small, .js .menu-button { padding: 0 12px; font-size: 14px; }
+}
