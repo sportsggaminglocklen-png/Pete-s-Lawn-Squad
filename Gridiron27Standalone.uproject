@@ -1,0 +1,9 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.7",
+	"Category": "",
+	"Description": "Gridiron 27 with placeholder shapes, for testing without the Game Animation Sample.",
+	"Plugins": [
+		{ "Name": "Gridiron27", "Enabled": true }
+	]
+}

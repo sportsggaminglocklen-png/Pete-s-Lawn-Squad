@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1",
+	"FriendlyName": "Gridiron 27",
+	"Description": "American football gameplay for Gridiron 27.",
+	"Category": "Gridiron",
+	"CanContainContent": true,
+	"EnabledByDefault": true,
+	"Modules": [
+		{ "Name": "Gridiron27", "Type": "Runtime", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "ProceduralMeshComponent", "Enabled": true }
+	]
+}

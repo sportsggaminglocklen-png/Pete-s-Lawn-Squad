@@ -1,0 +1,14 @@
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+*.sln
+*.slnx
+*.VC.db
+.DS_Store
+
+# This repository is public. Do not commit Game Animation Sample or other Fab content here.
+/Content/
