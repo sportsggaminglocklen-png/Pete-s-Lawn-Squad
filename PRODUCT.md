@@ -39,7 +39,7 @@ Greek classics and American comfort food side by side, made in-house every morni
 - Must work well on phones and computers, and motion must not slow the site down.
 - Do not replace the existing website or remove functionality without the user's approval.
 - The live site runs on Squarespace. **Open:** where the redesign will be hosted.
-- **Open:** the source for the full menu and prices. The live site has no menu page; its Menu link goes to Clover.
+- Menu and prices come from the restaurant's Clover ordering site, read December 22, 2026, and are shown in full on the homepage at the user's request. **Open:** large sizes (shown as "from"), and Plain Steak Sub, which Clover lists twice at $11.99 and $12.99.
 - **Open:** the user's relationship to the restaurant and whether it has approved the redesign. Settle this before anything is made public.
 
 ## Brand Commitments
@@ -54,7 +54,8 @@ Greek classics and American comfort food side by side, made in-house every morni
 - Dishes named on the live site: moussaka, pastitsio, spanakopita, loukaniko, Greek gyro plate, spinach and tomato eggs Benedict, chicken kabob salad, North Atlantic haddock, house-made corned beef hash, breakfast platters, hand-carved deli sandwiches, homemade pies.
 - Named dish photos: `assets/img/gyro.webp`, `assets/img/benedict.webp`, `assets/img/kabob.webp`
 - Other photos: a table of plates (`assets/img/table-1800.webp`, dishes not named by the restaurant), the dining room (`assets/img/dining-room.webp`, 600 by 400 only) and the storefront (`assets/img/storefront.webp`).
-- Missing: photos of most dishes, a confirmed menu with prices, reviews and testimonials. Do not fabricate any of these, and do not present a photo as a dish it has not been confirmed to show.
+- Dish photos labelled by the restaurant on Clover: `assets/img/dish-*.webp` and `assets/img/plate-*.webp`.
+- Missing: seafood, moussaka, pastitsio and dessert photos, reviews and testimonials. Do not fabricate any of these, and do not present a photo as a dish it has not been confirmed to show.
 - Third-party listings disagree on prices, hours and founding year. Do not use them as sources.
 
 ## Product Principles

@@ -18,31 +18,46 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Menu picker: each tab rolls its own plate onto the stage
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const panels = [...document.querySelectorAll('[role="tabpanel"]')];
-const plates = [...document.querySelectorAll('.stage figure')];
-const show = (index) => {
+// Full menu. Every dish is in the page, so search engines and "find in page" can
+// reach all of it; the tabs show one chapter at a time.
+const menu = document.querySelector('.menu');
+const tabs = [...menu.querySelectorAll('[role="tab"]')];
+const chapters = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+const showChapter = (index, { scroll = false } = {}) => {
   tabs.forEach((tab, i) => {
-    tab.setAttribute('aria-selected', String(i === index));
-    tab.tabIndex = i === index ? 0 : -1;
-    panels[i].hidden = i !== index;
-    plates[i].classList.toggle('on', i === index);
-    plates[i].classList.toggle('was', i < index);
+    const active = i === index;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active) chapters[i].removeAttribute('hidden');
+    else chapters[i].setAttribute('hidden', 'until-found');
   });
+  const strip = tabs[index].parentElement;
+  strip.scrollTo({ left: tabs[index].offsetLeft - strip.offsetLeft - 20, behavior: reducedMotion ? 'auto' : 'smooth' });
+  if (scroll) menu.scrollIntoView({ behavior: 'instant' });
 };
 tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => show(i));
+  tab.addEventListener('click', () => {
+    showChapter(i, { scroll: menu.getBoundingClientRect().top < 0 });
+    history.replaceState(null, '', `#${chapters[i].id}`);
+  });
   tab.addEventListener('keydown', (event) => {
     const last = tabs.length - 1;
-    const next = { ArrowDown: i === last ? 0 : i + 1, ArrowUp: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
+    const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    show(next);
-    tabs[next].focus();
+    tabs[next].click();
+    tabs[next].focus({ preventScroll: true });
   });
 });
-show(0);
+chapters.forEach((chapter, i) => chapter.addEventListener('beforematch', () => showChapter(i)));
+// Links such as #greek or #seafood open that chapter
+const openFromHash = () => {
+  const index = chapters.findIndex((chapter) => `#${chapter.id}` === location.hash);
+  if (index >= 0) showChapter(index, { scroll: true });
+  return index >= 0;
+};
+if (!openFromHash()) showChapter(0);
+addEventListener('hashchange', openFromHash);
 
 // Reveals
 const seen = new IntersectionObserver((entries) => {
@@ -75,6 +90,7 @@ if (!reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) 
 // Highlights today using the restaurant's time zone. These are regular hours,
 // so nothing here claims the restaurant is open right now.
 const today = new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'America/New_York' }).format(new Date());
+document.querySelector(`.days [data-day="${today}"]`)?.classList.add('is-today');
 const row = document.querySelector(`.hours [data-day="${today}"]`);
 if (row) {
   row.classList.add('is-today');
