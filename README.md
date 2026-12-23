@@ -31,6 +31,7 @@ The built files are committed, so this is only needed after a change.
 | `Web/tools/build_character.py`, then `build_lods.mjs` | Player models | numpy, scipy; `npm install meshoptimizer` |
 | `Web/tools/build_motion.py` | Animation clips | numpy, h5py |
 | `Web/tools/build_textures.py` | Skin textures | Pillow |
+| `Web/tools/build_single.mjs out.html` | The whole game as one file that opens without a server | `npm install esbuild three@0.170.0` |
 
 The asset scripts read source data from the folder in `GRIDIRON_ASSETS`: the npm package `ara3d-data` unpacked as `ara3d-data/`, and
 DeepMind's CMU motion file `cmu_2020_dfe3e9e0.h5` as `cmu.h5` with the `dm_control` Python wheel unpacked as `dmc/`.
