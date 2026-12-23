@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gridiron 27</title>
+<meta name="claude:search" content="Gridiron 27 is an original 3D American football video game, in the style of Madden. You run an 11-on-11 passing play in a packed night stadium: snap, read the coverage, throw to one of five receivers, then run after the catch. Pick from six invented teams and play with a keyboard, gamepad or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Football field"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="bug">
+    <div class="side" id="bugHome"><canvas width="96" height="96"></canvas><b></b><strong>0</strong></div>
+    <div class="side" id="bugAway"><canvas width="96" height="96"></canvas><b></b><strong>0</strong></div>
+    <div id="bugClock"><span id="quarter"></span><span id="clock"></span></div>
+    <div id="bugDown"></div>
+  </div>
+  <div id="call" role="status"></div>
+  <div id="prompt"></div>
+  <button id="pauseButton" type="button" aria-label="Pause">II</button>
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <div id="pads">
+      <button type="button" data-do="snap" id="tSnap">Snap</button>
+      <button type="button" data-do="left">Cut left</button><button type="button" data-do="right">Cut right</button><button type="button" data-do="dive">Dive</button>
+    </div>
+  </div>
+</div>
+
+<main id="screens">
+  <section id="loading"><h1>Gridiron 27</h1><p id="loadText">Loading the stadium</p><div id="bar"><i></i></div></section>
+  <section id="menu" hidden>
+    <h1>Gridiron 27</h1>
+    <nav>
+      <button type="button" data-go="play" class="main">Play now<small id="matchup"></small></button>
+      <button type="button" data-go="teams">Team selection</button>
+      <button type="button" data-go="settings">Settings and controls</button>
+      <button type="button" disabled>Franchise<small>Not built yet</small></button>
+    </nav>
+    <p class="note">In this version you play offense, with one passing play called Levels. Kicking, running plays and the other team's drives are not built yet, so every new drive starts on your own 25.</p>
+  </section>
+  <section id="teams" hidden>
+    <h2>Team selection</h2>
+    <h3>Your team</h3><div class="cards" id="pickHome" role="radiogroup" aria-label="Your team"></div>
+    <h3>Opponent</h3><div class="cards" id="pickAway" role="radiogroup" aria-label="Opponent"></div>
+    <div class="row"><button type="button" data-go="play" class="main">Play now</button><button type="button" data-go="menu">Back</button></div>
+  </section>
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <div id="options"></div>
+    <h2>Controls</h2>
+    <div class="scroll"><table><thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th><th>Touch</th></tr></thead><tbody>
+      <tr><td>Snap the ball</td><td>Space</td><td>A</td><td>Snap</td></tr>
+      <tr><td>Move</td><td>WASD or arrows</td><td>Left stick</td><td>Left thumb</td></tr>
+      <tr><td>Throw: tap to lob, hold for a bullet</td><td>1 2 3 4 5</td><td>X A B Y RB</td><td>Tap a receiver's marker</td></tr>
+      <tr><td>Sprint</td><td>Shift</td><td>Right trigger</td><td>Push the stick to its edge</td></tr>
+      <tr><td>Cut left or right with the ball</td><td>Q and E</td><td>Right stick</td><td>Cut buttons</td></tr>
+      <tr><td>Dive with the ball</td><td>Space</td><td>X</td><td>Dive</td></tr>
+      <tr><td>Next play</td><td>Space</td><td>A</td><td>Tap the field</td></tr>
+      <tr><td>Change camera</td><td>C</td><td>View</td><td>In settings</td></tr>
+      <tr><td>Pause</td><td>Esc</td><td>Menu</td><td>II</td></tr>
+    </tbody></table></div>
+    <div class="row"><button type="button" data-go="back" class="main">Done</button></div>
+  </section>
+  <section id="paused" hidden>
+    <h2>Paused</h2>
+    <nav><button type="button" data-go="resume" class="main">Resume</button><button type="button" data-go="settings">Settings and controls</button><button type="button" data-go="restart">Restart game</button><button type="button" data-go="quit">Quit to menu</button></nav>
+  </section>
+  <section id="final" hidden>
+    <h2 id="finalTitle">Final</h2><p id="finalScore"></p><p id="finalStats"></p>
+    <nav><button type="button" data-go="restart" class="main">Play again</button><button type="button" data-go="quit">Main menu</button></nav>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

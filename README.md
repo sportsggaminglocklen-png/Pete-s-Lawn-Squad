@@ -1,9 +1,50 @@
 # Gridiron 27
 
-An original American football game in Unreal Engine 5. Gameplay lives in one plugin,
-`Plugins/Gridiron27`, which drops into Epic's Game Animation Sample without editing any of the sample's files.
+An original American football game. The rules, players' decisions, ball flight and tackling are engine-independent C++;
+two front ends draw it:
 
-**Status: Stage 1.** Field, one controllable player, football, broadcast camera.
+| Front end | State |
+|---|---|
+| **`Web/`: playable 3D game** (three.js, WebGL 2) | One offense, one defense, one complete passing play, a night stadium, menus, keyboard, gamepad and touch |
+| **`Plugins/Gridiron27`: Unreal Engine 5 plugin** | Stage 1 only: field, one player, ball, camera. Not yet compiled in Unreal. Does not use the new play code yet |
+
+## The playable slice
+
+- 11 on 11 with the pass play "Levels": five receivers on routes, five blockers, four rushers, man coverage with two deep safeties.
+- Throws are solved against the real ball flight, drag included. Catches, drops, break-ups, interceptions, sacks, broken tackles, cuts, dives.
+- Downs, distance, clock, four quarters, score. Throw to one receiver too often and his defender starts to expect it.
+- Skinned player models with captured human motion, blended with inverse kinematics for stances, blocking, throwing and catching.
+
+**Not built:** Franchise, running plays, other plays and formations, kicking, extra points, the opponent's drives, interception returns,
+fumbles, penalties, playing on defense, commentary, player ratings on screen. Every new drive starts on your own 25.
+
+Run it with any static file server, for example `python3 -m http.server -d Web/site`, then open http://localhost:8000.
+Controls are listed in the game under Settings.
+
+### Building the web version
+
+The built files are committed, so this is only needed after a change.
+
+| Command | Makes | Needs |
+|---|---|---|
+| `Web/build.sh` | `core.wasm` from the C++ core | `pip install ziglang` |
+| `Web/tools/build_character.py`, then `build_lods.mjs` | Player models | numpy, scipy; `npm install meshoptimizer` |
+| `Web/tools/build_motion.py` | Animation clips | numpy, h5py |
+| `Web/tools/build_textures.py` | Skin textures | Pillow |
+
+The asset scripts read source data from the folder in `GRIDIRON_ASSETS`: the npm package `ara3d-data` unpacked as `ara3d-data/`, and
+DeepMind's CMU motion file `cmu_2020_dfe3e9e0.h5` as `cmu.h5` with the `dm_control` Python wheel unpacked as `dmc/`.
+
+### Credits
+
+- Body shapes, skin and eyes: [MakeHuman](http://www.makehumancommunity.org/) (CC0). Helmets, pads, uniforms and team marks are original.
+- Motion: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+  Converted from the version published with DeepMind's dm_control (Apache 2.0). The motion data may be used in products but not resold by itself.
+- Lettering: Saira Condensed (SIL Open Font License, `Web/site/fonts/LICENSE.txt`). Rendering: three.js (MIT).
+
+# Unreal plugin
+
+Gameplay lives in one plugin, `Plugins/Gridiron27`, which drops into Epic's Game Animation Sample without editing any of the sample's files.
 
 ## Setup
 
@@ -43,7 +84,8 @@ the sample character uses its own sprint control.
 
 ## Tests
 
-`Tests/run.sh` checks field dimensions, ball flight and camera framing with any C++20 compiler; Unreal is not needed.
+`Tests/run.sh` checks field dimensions, ball flight and camera framing, and plays thousands of downs and 30 whole games to check the
+rules and that results stay believable. Any C++20 compiler; Unreal is not needed.
 
 Stage 1 checklist, in the editor:
 
@@ -68,13 +110,11 @@ Stage 1 checklist, in the editor:
 
 ## Roadmap
 
-1. **Field, player, ball, camera** (this stage)
-2. Passing and catching: receiver targeting, bullet/lob, hand placement
-3. Tackling and blocking, one defender at a time
-4. Downs, clock, scoring and possession
-5. 11-on-11: formations, playbook, AI
-6. Teams, players, ratings and uniforms as data, with an editor screen
-7. Play Now
-8. Franchise: schedule, rosters, season progression, saves
+1. **Field, player, ball, camera** (done)
+2. **One complete play, 11 on 11, in a finished stadium** (this stage, web)
+3. More plays and a play-call screen, running plays, the opponent's possessions, kicking
+4. Playing on defense; ratings that differ by player
+5. The same core driving Unreal: `Core/PlaySim.h` behind MetaHuman-class characters and motion matching
+6. Franchise: schedule, rosters, season progression, saves
 
 All team names, players, logos and art are original.

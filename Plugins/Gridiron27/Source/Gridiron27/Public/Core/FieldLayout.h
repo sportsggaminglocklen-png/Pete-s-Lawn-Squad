@@ -86,8 +86,8 @@ namespace Gridiron
 		}
 	}
 
-	/** Every painted area. White is always layered above the turf colours. */
-	inline std::vector<FPaintRect> BuildFieldLayout()
+	/** Every painted area. White is always layered above the turf colours. A renderer with its own numerals can leave the block ones out. */
+	inline std::vector<FPaintRect> BuildFieldLayout(bool bBlockNumerals = true)
 	{
 		using Detail::Add;
 		std::vector<FPaintRect> Out;
@@ -137,7 +137,7 @@ namespace Gridiron
 		}
 
 		// Yard numbers, readable from each sideline: tens digit on the reader's left of the line.
-		for (int Y = -40; Y <= 40; Y += 10)
+		for (int Y = -40; bBlockNumerals && Y <= 40; Y += 10)
 		{
 			constexpr double Gap = 1.0 * Foot, W = 4.0 * Foot;
 			for (int Side : {-1, 1})

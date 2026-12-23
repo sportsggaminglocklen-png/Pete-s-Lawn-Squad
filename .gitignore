@@ -12,3 +12,6 @@ Saved/
 
 # This repository is public. Do not commit Game Animation Sample or other Fab content here.
 /Content/
+
+__pycache__/
+node_modules/

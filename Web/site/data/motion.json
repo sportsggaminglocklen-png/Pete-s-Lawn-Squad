@@ -1,0 +1,78 @@
+{
+ "frames": 494,
+ "clips": {
+  "walk": {
+   "start": 0,
+   "frames": 32,
+   "seconds": 1.14,
+   "speed": 1.095725564062113,
+   "loop": true
+  },
+  "jog": {
+   "start": 32,
+   "frames": 32,
+   "seconds": 0.8099999999999999,
+   "speed": 2.781900086996229,
+   "loop": true
+  },
+  "run": {
+   "start": 64,
+   "frames": 32,
+   "seconds": 0.72,
+   "speed": 3.430010026717243,
+   "loop": true
+  },
+  "sprint": {
+   "start": 96,
+   "frames": 32,
+   "seconds": 0.6,
+   "speed": 4.527885377098616,
+   "loop": true
+  },
+  "idle": {
+   "start": 128,
+   "frames": 34,
+   "seconds": 0.99
+  },
+  "ready": {
+   "start": 162,
+   "frames": 33,
+   "seconds": 0.96
+  },
+  "point": {
+   "start": 195,
+   "frames": 5,
+   "seconds": 0.12
+  },
+  "tumble": {
+   "start": 200,
+   "frames": 25,
+   "seconds": 0.72
+  },
+  "flip": {
+   "start": 225,
+   "frames": 34,
+   "seconds": 0.99
+  },
+  "getup": {
+   "start": 259,
+   "frames": 111,
+   "seconds": 3.3
+  },
+  "leap": {
+   "start": 370,
+   "frames": 34,
+   "seconds": 0.99
+  },
+  "jumpcatch": {
+   "start": 404,
+   "frames": 52,
+   "seconds": 1.53
+  },
+  "hop": {
+   "start": 456,
+   "frames": 38,
+   "seconds": 1.1099999999999999
+  }
+ }
+}
